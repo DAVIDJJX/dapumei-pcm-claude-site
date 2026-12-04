@@ -5,17 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>大埔美填表-專管</title>
-    <script type="module" crossorigin src="./assets/index-BDBttAQj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CSZaRLHo.css">
+    <script type="module" crossorigin src="./assets/index-CeH8I6Kk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6CSBQ4G.css">
   </head>
   <body>
     <main>
-      <div class="card">
-        <h1>大埔美填表-專管</h1>
-        <p>每季放流水專管報告填表工具（建置中）</p>
-        <p>版本：<span id="app-version" class="version"></span></p>
-        <p class="note">目前是骨架版，還沒有功能</p>
-      </div>
+      <header class="card head">
+        <div class="title-row">
+          <h1>大埔美填表-專管</h1>
+          <span id="app-version" class="version"></span>
+        </div>
+        <p class="lead">加入三個檔，做出新一期的彙整 Excel。<span data-info="usage" data-info-label="使用說明"></span></p>
+      </header>
+
+      <section id="intake" class="card" data-phase="idle" data-batches="0">
+        <h2>1. 加入三個 Excel 檔</h2>
+        <div id="drop" class="drop">
+          <p class="drop-lead">把三個 Excel 一起選進來或拖進來<span data-info="step" data-info-label="上傳說明"></span></p>
+          <button id="choose" type="button">選擇檔案</button>
+          <input id="files" class="visually-hidden" type="file" accept=".xlsx" multiple tabindex="-1" aria-hidden="true" />
+        </div>
+        <ul id="intake-msg" class="intake-msg" aria-live="polite" hidden></ul>
+        <ul id="slots" class="slots">
+          <li class="slot" data-slot="prev">
+            <div class="lbl-row"><span class="slot-label">上一期彙整 Excel</span><span data-info="prev" data-info-label="上一期彙整 Excel 的說明"></span></div>
+            <div class="slot-row"><span class="slot-file">還沒選</span><button class="remove" type="button" hidden>移除</button></div>
+          </li>
+          <li class="slot" data-slot="w">
+            <div class="lbl-row"><span class="slot-label">本期 W（河川、灌溉）</span><span data-info="w" data-info-label="本期 W 的說明"></span></div>
+            <div class="slot-row"><span class="slot-file">還沒選</span><button class="remove" type="button" hidden>移除</button></div>
+          </li>
+          <li class="slot" data-slot="wu">
+            <div class="lbl-row"><span class="slot-label">本期 WU（新設放流口）</span><span data-info="wu" data-info-label="本期 WU 的說明"></span></div>
+            <div class="slot-row"><span class="slot-file">還沒選</span><button class="remove" type="button" hidden>移除</button></div>
+          </li>
+        </ul>
+        <h2>2. 產生</h2>
+        <div class="run-row">
+          <button id="run" type="button" disabled>重新產生</button>
+          <button id="clear-all" class="secondary" type="button" disabled>全部清除</button>
+          <p id="run-note" class="hint" aria-live="polite">還缺三個檔。</p>
+        </div>
+      </section>
+
+      <section id="error" class="card error" hidden role="alert"></section>
+      <section id="result" class="card result" hidden></section>
     </main>
   </body>
 </html>
