@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>大埔美填表-專管</title>
-    <script type="module" crossorigin src="./assets/index-CeH8I6Kk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B6CSBQ4G.css">
+    <script type="module" crossorigin src="./assets/index-CV7qOVEa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DvKSLTgB.css">
   </head>
   <body>
     <main>
@@ -15,41 +15,68 @@
           <h1>大埔美填表-專管</h1>
           <span id="app-version" class="version"></span>
         </div>
-        <p class="lead">加入三個檔，做出新一期的彙整 Excel。<span data-info="usage" data-info-label="使用說明"></span></p>
+        <p class="lead">加入檔案，做出新一期的彙整 Excel 與簡略版 Word。<span data-info="usage" data-info-label="使用說明"></span></p>
+        <p class="verified-row"><span id="verified-on" class="verified"></span><span data-info="verified" data-info-label="標準表查證日期的說明"></span><button id="notice-open" class="secondary small" type="button">法規更新紀錄</button></p>
       </header>
 
       <section id="intake" class="card" data-phase="idle" data-batches="0">
-        <h2>1. 加入三個 Excel 檔</h2>
+        <h2>1. 加入檔案</h2>
         <div id="drop" class="drop">
-          <p class="drop-lead">把三個 Excel 一起選進來或拖進來<span data-info="step" data-info-label="上傳說明"></span></p>
+          <p class="drop-lead">把檔案一起選進來或拖進來<span data-info="step" data-info-label="上傳說明"></span></p>
           <button id="choose" type="button">選擇檔案</button>
-          <input id="files" class="visually-hidden" type="file" accept=".xlsx" multiple tabindex="-1" aria-hidden="true" />
+          <input id="files" class="visually-hidden" type="file" accept=".xlsx,.docx" multiple tabindex="-1" aria-hidden="true" />
         </div>
         <ul id="intake-msg" class="intake-msg" aria-live="polite" hidden></ul>
-        <ul id="slots" class="slots">
-          <li class="slot" data-slot="prev">
-            <div class="lbl-row"><span class="slot-label">上一期彙整 Excel</span><span data-info="prev" data-info-label="上一期彙整 Excel 的說明"></span></div>
-            <div class="slot-row"><span class="slot-file">還沒選</span><button class="remove" type="button" hidden>移除</button></div>
-          </li>
-          <li class="slot" data-slot="w">
-            <div class="lbl-row"><span class="slot-label">本期 W（河川、灌溉）</span><span data-info="w" data-info-label="本期 W 的說明"></span></div>
-            <div class="slot-row"><span class="slot-file">還沒選</span><button class="remove" type="button" hidden>移除</button></div>
-          </li>
-          <li class="slot" data-slot="wu">
-            <div class="lbl-row"><span class="slot-label">本期 WU（新設放流口）</span><span data-info="wu" data-info-label="本期 WU 的說明"></span></div>
-            <div class="slot-row"><span class="slot-file">還沒選</span><button class="remove" type="button" hidden>移除</button></div>
-          </li>
-        </ul>
+        <div id="slot-groups" class="slot-groups">
+          <section class="slot-group" data-group="raw">
+            <h3 class="group-label">本期檢驗室檔（一定要）<span data-info="grpRaw" data-info-label="本期檢驗室檔的說明"></span></h3>
+            <ul class="slots">
+              <li class="slot" data-slot="w">
+                <div class="lbl-row"><span class="slot-label">本期 W（河川、灌溉）</span><span data-info="w" data-info-label="本期 W 的說明"></span><button class="remove" type="button" hidden>移除</button></div>
+                <div class="slot-row"><span class="slot-file">還沒選</span></div>
+              </li>
+              <li class="slot" data-slot="wu">
+                <div class="lbl-row"><span class="slot-label">本期 WU（新設放流口）</span><span data-info="wu" data-info-label="本期 WU 的說明"></span><button class="remove" type="button" hidden>移除</button></div>
+                <div class="slot-row"><span class="slot-file">還沒選</span></div>
+              </li>
+            </ul>
+          </section>
+          <section class="slot-group" data-group="prev">
+            <h3 class="group-label">上一期成品（放了哪個就做哪個，至少一個）<span data-info="grpPrev" data-info-label="上一期成品的說明"></span></h3>
+            <ul class="slots">
+              <li class="slot" data-slot="prev">
+                <div class="lbl-row"><span class="slot-label">上一期彙整 Excel</span><span data-info="prev" data-info-label="上一期彙整 Excel 的說明"></span><button class="remove" type="button" hidden>移除</button></div>
+                <div class="slot-row"><span class="slot-file">還沒選</span></div>
+              </li>
+              <li class="slot" data-slot="brief">
+                <div class="lbl-row"><span class="slot-label">上一期簡略版 Word</span><span data-info="brief" data-info-label="上一期簡略版 Word 的說明"></span><button class="remove" type="button" hidden>移除</button></div>
+                <div class="slot-row"><span class="slot-file">還沒選</span></div>
+              </li>
+            </ul>
+          </section>
+        </div>
         <h2>2. 產生</h2>
+        <div class="cover-row">
+          <label for="cover-ym" class="cover-label">封面年月（簡略版 Word）</label><span data-info="cover" data-info-label="封面年月的說明"></span>
+          <select id="cover-ym" disabled><option value="">（加入本期 W、WU 後可選）</option></select>
+        </div>
         <div class="run-row">
           <button id="run" type="button" disabled>重新產生</button>
           <button id="clear-all" class="secondary" type="button" disabled>全部清除</button>
-          <p id="run-note" class="hint" aria-live="polite">還缺三個檔。</p>
+          <p id="run-note" class="hint" aria-live="polite"></p>
         </div>
       </section>
 
       <section id="error" class="card error" hidden role="alert"></section>
-      <section id="result" class="card result" hidden></section>
+      <section id="result" class="result-area" hidden data-xlsx="none" data-docx="none"></section>
+
+      <dialog id="notice" class="notice" aria-labelledby="notice-title">
+        <div class="notice-body">
+          <h2 id="notice-title"></h2>
+          <div id="notice-list"></div>
+          <div class="notice-actions"><button id="notice-ok" type="button">知道了</button></div>
+        </div>
+      </dialog>
     </main>
   </body>
 </html>
