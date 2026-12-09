@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>大埔美填表-專管</title>
-    <script type="module" crossorigin src="./assets/index-BlRmrJPT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DvKSLTgB.css">
+    <script type="module" crossorigin src="./assets/index-DhQEuOge.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C_HTc6Dz.css">
   </head>
   <body>
     <main>
@@ -15,7 +15,7 @@
           <h1>大埔美填表-專管</h1>
           <span id="app-version" class="version"></span>
         </div>
-        <p class="lead">加入檔案，做出新一期的彙整 Excel 與簡略版 Word。<span data-info="usage" data-info-label="使用說明"></span></p>
+        <p class="lead">加入檔案，做出新一期的彙整 Excel、簡略版 Word 與正式版 Word。<span data-info="usage" data-info-label="使用說明"></span></p>
         <p class="verified-row"><span id="verified-on" class="verified"></span><span data-info="verified" data-info-label="標準表查證日期的說明"></span><button id="notice-open" class="secondary small" type="button">法規更新紀錄</button></p>
       </header>
 
@@ -52,13 +52,19 @@
                 <div class="lbl-row"><span class="slot-label">上一期簡略版 Word</span><span data-info="brief" data-info-label="上一期簡略版 Word 的說明"></span><button class="remove" type="button" hidden>移除</button></div>
                 <div class="slot-row"><span class="slot-file">還沒選</span></div>
               </li>
+              <li class="slot" data-slot="full">
+                <div class="lbl-row"><span class="slot-label">上一期正式版 Word</span><span data-info="full" data-info-label="上一期正式版 Word 的說明"></span><button class="remove" type="button" hidden>移除</button></div>
+                <div class="slot-row"><span class="slot-file">還沒選</span></div>
+              </li>
             </ul>
           </section>
         </div>
         <h2>2. 產生</h2>
         <div class="cover-row">
-          <label for="cover-ym" class="cover-label">封面年月（簡略版 Word）</label><span data-info="cover" data-info-label="封面年月的說明"></span>
+          <label for="cover-ym" class="cover-label">封面年月（簡略版、正式版 Word）</label><span data-info="cover" data-info-label="封面年月的說明"></span>
           <select id="cover-ym" disabled><option value="">（加入本期 W、WU 後可選）</option></select>
+          <label for="cover-day" class="cover-label day-label">日（正式版）</label><span data-info="coverDay" data-info-label="封面日期「日」的說明"></span>
+          <input id="cover-day" class="day-input" type="number" min="1" max="31" step="1" value="15" inputmode="numeric" disabled />
         </div>
         <div class="run-row">
           <button id="run" type="button" disabled>重新產生</button>
